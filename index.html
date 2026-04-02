@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idea Validator – Will Your Idea Actually Work?</title>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a25;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6b6b7b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            --gradient-glow: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 50%, rgba(236, 72, 153, 0.2) 100%);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(26, 26, 37, 0.6);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 12px;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .nav-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--gradient-glow);
+            color: var(--text-primary);
+        }
+
+        .nav-link i {
+            width: 20px;
+            font-size: 16px;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-button-sidebar {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button-sidebar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-toggle i {
+            color: var(--text-primary);
+            font-size: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding: 60px 40px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+                        radial-gradient(ellipse at 20% 60%, rgba(236, 72, 153, 0.08) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-purple);
+            margin-bottom: 32px;
+        }
+
+        .hero-badge i {
+            font-size: 12px;
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 80px;
+            padding-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 40px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Sections Common Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-purple);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Validation Section */
+        .validation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .validation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .validation-form-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .form-label i {
+            color: var(--accent-purple);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .validate-button {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .validate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .validate-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .validate-button.loading .btn-text {
+            display: none;
+        }
+
+        .validate-button.loading .btn-loader {
+            display: flex;
+        }
+
+        .btn-loader {
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Results Card */
+        .results-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .results-placeholder {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .placeholder-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-tertiary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .placeholder-text {
+            font-size: 16px;
+            max-width: 280px;
+        }
+
+        .results-content {
+            display: none;
+        }
+
+        .results-content.active {
+            display: block;
+        }
+
+        .score-section {
+            text-align: center;
+            padding: 24px;
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .score-value {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-max {
+            font-size: 24px;
+            color: var(--text-muted);
+        }
+
+        .score-bar {
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .score-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        .feedback-section {
+            margin-bottom: 24px;
+        }
+
+        .feedback-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feedback-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            border-left: 3px solid;
+        }
+
+        .feedback-item.positive {
+            border-color: #22c55e;
+        }
+
+        .feedback-item.negative {
+            border-color: #ef4444;
+        }
+
+        .feedback-item.neutral {
+            border-color: #f59e0b;
+        }
+
+        .feedback-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+
+        .feedback-item.positive .feedback-icon {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .feedback-item.negative .feedback-icon {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .feedback-item.neutral .feedback-icon {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .feedback-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .suggestions-section {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .suggestions-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-purple);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .suggestions-list {
+            list-style: none;
+        }
+
+        .suggestions-list li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .suggestions-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 100px;
+            right: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+            opacity: 0.3;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .step-description {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Features Grid */
+        .features-section {
+            padding: 100px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 100px 0;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .demo-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .demo-card.low::before {
+            background: linear-gradient(90deg, #ef4444, #f97316);
+        }
+
+        .demo-card.high::before {
+            background: linear-gradient(90deg, #22c55e, #10b981);
+        }
+
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .demo-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .demo-score {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .demo-card.low .demo-score {
+            color: #ef4444;
+        }
+
+        .demo-card.high .demo-score {
+            color: #22c55e;
+        }
+
+        .demo-idea {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .demo-feedback {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Future Section */
+        .future-section {
+            padding: 100px 0;
+        }
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .future-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .future-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-glow);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .future-content {
+            flex: 1;
+        }
+
+        .future-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .future-description {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .future-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        /* Contact, Feedback, Grievance Pages */
+        .page-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .page-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-description {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(34, 197, 94, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #22c55e;
+            margin: 0 auto 20px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .success-text {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 60px 40px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .footer-logo-text {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .footer-mission {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .social-link:hover {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .validation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .demo-grid,
+            .future-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-section {
+                padding: 40px 20px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Overlay for mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <span class="logo-text">Idea Validator</span>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="#" class="nav-link active" data-page="home" onclick="showPage('home')">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" data-page="validate" onclick="showPage('validate')">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Validate Idea</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Support</div>
+                <a href="#" class="nav-link" data-page="contact" onclick="showPage('contact')">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact Us</span>
+                </a>
+                <a href="#" class="nav-link" data-page="feedback" onclick="showPage('feedback')">
+                    <i class="fas fa-comment"></i>
+                    <span>Feedback</span>
+                </a>
+                <a href="#" class="nav-link" data-page="grievance" onclick="showPage('grievance')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Grievance</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="cta-button-sidebar" onclick="showPage('validate')">
+                <i class="fas fa-rocket"></i> Start Validating
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page-section active">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-sparkles"></i>
+                        AI-Powered Idea Validation
+                    </div>
+                    <h1 class="hero-title">
+                        Will Your Idea<br><span>Actually Work?</span>
+                    </h1>
+                    <p class="hero-subtitle">Turn Ideas into Validated Opportunities</p>
+                    <p class="hero-description">
+                        Most startups fail because founders don't validate their ideas before investing time, money, and energy. Get instant, intelligent analysis of your business concept before you build.
+                    </p>
+                    <div class="hero-cta">
+                        <button class="btn-primary" onclick="showPage('validate')">
+                            <i class="fas fa-rocket"></i>
+                            Validate Your Idea
+                        </button>
+                        <a href="#how-it-works" class="btn-secondary">
+                            <i class="fas fa-play-circle"></i>
+                            How It Works
+                        </a>
+                    </div>
+
+                    <div class="stats-section">
+                        <div class="stat-item">
+                            <div class="stat-value">90%</div>
+                            <div class="stat-label">Startup Failure Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">42%</div>
+                            <div class="stat-label">Fail Due to No Market Need</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">10K+</div>
+                            <div class="stat-label">Ideas Validated</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">< 30s</div>
+                            <div class="stat-label">Instant Analysis</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div id="how-it-works" class="how-it-works">
+                <div class="section-header">
+                    <span class="section-label">Simple Process</span>
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-description">
+                        Get your idea validated in three simple steps
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Enter Your Idea</h3>
+                        <p class="step-description">
+                            Describe your startup concept, target audience, and how you plan to make money
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">AI Analysis</h3>
+                        <p class="step-description">
+                            Our system analyzes market factors, feasibility, and competitive landscape
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Get Your Score</h3>
+                        <p class="step-description">
+                            Receive instant validation score with detailed feedback and suggestions
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-section">
+                <div class="section-header">
+                    <span class="section-label">Powerful Features</span>
+                    <h2 class="section-title">What We Analyze</h2>
+                    <p class="section-description">
+                        Comprehensive validation across all critical business factors
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Idea Scoring System</h3>
+                        <p class="feature-description">
+                            Get a clear 1-10 score based on multiple validation criteria to understand your idea's potential
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="feature-title">Target Audience Analysis</h3>
+                        <p class="feature-description">
+                            Evaluate if your target market is well-defined, reachable, and large enough to sustain growth
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="feature-title">Market Size Estimation</h3>
+                        <p class="feature-description">
+                            Understand the potential market opportunity and whether it's worth pursuing
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3 class="feature-title">Revenue Model Evaluation</h3>
+                        <p class="feature-description">
+                            Assess if your monetization strategy is viable and sustainable for long-term success
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3 class="feature-title">Minimum Requirements</h3>
+                        <p class="feature-description">
+                            Identify what you need to get started and the essential components for your MVP
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="feature-title">Smart Feedback Engine</h3>
+                        <p class="feature-description">
+                            Receive actionable insights and specific suggestions to improve your concept
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Section -->
+            <div class="demo-section">
+                <div class="section-header">
+                    <span class="section-label">See It In Action</span>
+                    <h2 class="section-title">Example Validations</h2>
+                    <p class="section-description">
+                        Compare good and bad ideas to understand what makes a concept viable
+                    </p>
+                </div>
+
+                <div class="demo-grid">
+                    <div class="demo-card low">
+                        <div class="demo-header">
+                            <span class="demo-label">Poor Idea Example</span>
+                            <span class="demo-score">3/10</span>
+                        </div>
+                        <p class="demo-idea">"An app for everyone to do everything"</p>
+                        <p class="demo-feedback">
+                            <strong>Why it fails:</strong> Target audience is too broad and undefined. "Everyone" means no one. The problem being solved is unclear, and the revenue model is non-existent. This idea lacks focus and would be impossible to market effectively.
+                        </p>
+                    </div>
+                    <div class="demo-card high">
+                        <div class="demo-header">
+                            <span class="demo-label">Strong Idea Example</span>
+                            <span class="demo-score">8/10</span>
+                        </div>
+                        <p class="demo-idea">"An app for college students to track assignments, deadlines, and collaborate on group projects"</p>
+                        <p class="demo-feedback">
+                            <strong>Why it works:</strong> Clear target audience (college students), specific problem (assignment management), obvious value proposition (better organization), and natural revenue paths (freemium, premium features, campus partnerships).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future Scope -->
+            <div class="future-section">
+                <div class="section-header">
+                    <span class="section-label">Roadmap</span>
+                    <h2 class="section-title">Coming Soon</h2>
+                    <p class="section-description">
+                        We're constantly improving to give you better validation insights
+                    </p>
+                </div>
+
+                <div class="future-grid">
+                    <div class="future-card">
+                        <div class="future-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="future-content">
+                            <h4 class="future-title">AI-Powered Deep Analysis</h4>
+                            <p class="future-description">
+                                Advanced machine learning models trained on thousands of successful and failed startups
+                            </p>
+                            <span class="future-badge">Q2 2025</span>
+                        </div>
+                    </div>
+                    <div class="future-card">
+                        <div class="future-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="future-content">
+                            <h4 class="future-title">Real-Time Market Data</h4>
+                            <p class="future-description">
+                                Integration with market research databases for live industry insights and trends
+                            </p>
+                            <span class="future-badge">Q3 2025</span>
+                        </div>
+                    </div>
+                    <div class="future-card">
+                        <div class="future-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="future-content">
+                            <h4 class="future-title">Competitor Research</h4>
+                            <p class="future-description">
+                                Automatic identification and analysis of existing competitors in your space
+                            </p>
+                            <span class="future-badge">Q3 2025</span>
+                        </div>
+                    </div>
+                    <div class="future-card">
+                        <div class="future-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <div class="future-content">
+                            <h4 class="future-title">Personalized Recommendations</h4>
+                            <p class="future-description">
+                                Tailored action plans based on your skills, resources, and market conditions
+                            </p>
+                            <span class="future-badge">Q4 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-top">
+                        <div class="footer-brand">
+                            <div class="footer-logo">
+                                <div class="footer-logo-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <span class="footer-logo-text">Idea Validator</span>
+                            </div>
+                            <p class="footer-mission">
+                                Helping entrepreneurs and innovators build smarter ideas through intelligent validation. Don't just dream—validate, then build.
+                            </p>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Product</h4>
+                            <ul class="footer-links">
+                                <li><a href="#" onclick="showPage('validate')">Validate Idea</a></li>
+                                <li><a href="#how-it-works">How It Works</a></li>
+                                <li><a href="#">Pricing</a></li>
+                                <li><a href="#">API</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Support</h4>
+                            <ul class="footer-links">
+                                <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+                                <li><a href="#" onclick="showPage('feedback')">Feedback</a></li>
+                                <li><a href="#" onclick="showPage('grievance')">Grievance</a></li>
+                                <li><a href="#">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Connect</h4>
+                            <div class="footer-social">
+                                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p class="footer-copyright">© 2025 Idea Validator. All rights reserved.</p>
+                        <div class="footer-links" style="display: flex; gap: 24px;">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </section>
+
+        <!-- Validate Idea Page -->
+        <section id="validate" class="page-section">
+            <div class="validation-container">
+                <div class="section-header">
+                    <span class="section-label">Idea Validation</span>
+                    <h2 class="section-title">Validate Your Idea</h2>
+                    <p class="section-description">
+                        Enter your startup concept and get instant, intelligent feedback
+                    </p>
+                </div>
+
+                <div class="validation-grid">
+                    <div class="validation-form-card">
+                        <div class="form-header">
+                            <h3 class="form-title">Describe Your Idea</h3>
+                            <p class="form-subtitle">The more detail you provide, the better the analysis</p>
+                        </div>
+
+                        <form id="validationForm">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Idea Description
+                                </label>
+                                <textarea class="form-input" id="ideaDescription" placeholder="Describe your startup idea in detail. What problem does it solve? What's the solution?" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-users"></i>
+                                    Target Audience
+                                </label>
+                                <input type="text" class="form-input" id="targetAudience" placeholder="Who are your ideal customers? Be specific about demographics, interests, behaviors" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    Revenue Model
+                                </label>
+                                <input type="text" class="form-input" id="revenueModel" placeholder="How will you make money? (e.g., subscription, freemium, ads, marketplace)" required>
+                            </div>
+
+                            <button type="submit" class="validate-button" id="validateBtn">
+                                <span class="btn-text">
+                                    <i class="fas fa-check-circle"></i>
+                                    Validate Idea
+                                </span>
+                                <span class="btn-loader">
+                                    <div class="spinner"></div>
+                                    Analyzing...
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="results-card">
+                        <div class="results-placeholder" id="resultsPlaceholder">
+                            <div class="placeholder-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <p class="placeholder-text">
+                                Your validation results will appear here after you submit your idea
+                            </p>
+                        </div>
+
+                        <div class="results-content" id="resultsContent">
+                            <div class="score-section">
+                                <p class="score-label">Validation Score</p>
+                                <div class="score-display">
+                                    <span class="score-value" id="scoreValue">0</span>
+                                    <span class="score-max">/10</span>
+                                </div>
+                                <div class="score-bar">
+                                    <div class="score-fill" id="scoreFill"></div>
+                                </div>
+                                <div class="score-status" id="scoreStatus"></div>
+                            </div>
+
+                            <div class="feedback-section">
+                                <h4 class="feedback-title">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    Analysis Results
+                                </h4>
+                                <div class="feedback-list" id="feedbackList"></div>
+                            </div>
+
+                            <div class="suggestions-section">
+                                <h4 class="suggestions-title">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Suggestions for Improvement
+                                </h4>
+                                <ul class="suggestions-list" id="suggestionsList"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page-section">
+            <div class="page-container">
+                <div class="page-card">
+                    <h2 class="page-title">Contact Us</h2>
+                    <p class="page-description">
+                        Have questions or need help? We'd love to hear from you.
+                    </p>
+
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>
+                                Your Name
+                            </label>
+                            <input type="text" class="form-input" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input type="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-comment"></i>
+                                Message
+                            </label>
+                            <textarea class="form-input" placeholder="How can we help you?" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div class="success-message" id="contactSuccess">
+                        <div class="success-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3 class="success-title">Message Sent!</h3>
+                        <p class="success-text">We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Page -->
+        <section id="feedback" class="page-section">
+            <div class="page-container">
+                <div class="page-card">
+                    <h2 class="page-title">Share Your Feedback</h2>
+                    <p class="page-description">
+                        Help us improve Idea Validator with your valuable insights.
+                    </p>
+
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>
+                                Your Name (Optional)
+                            </label>
+                            <input type="text" class="form-input" placeholder="Anonymous">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-star"></i>
+                                How would you rate your experience?
+                            </label>
+                            <select class="form-input" required>
+                                <option value="">Select a rating</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ Good</option>
+                                <option value="3">⭐⭐⭐ Average</option>
+                                <option value="2">⭐⭐ Below Average</option>
+                                <option value="1">⭐ Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-comment-dots"></i>
+                                Your Feedback
+                            </label>
+                            <textarea class="form-input" placeholder="What did you like? What could be improved?" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            Submit Feedback
+                        </button>
+                    </form>
+
+                    <div class="success-message" id="feedbackSuccess">
+                        <div class="success-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="success-title">Thank You!</h3>
+                        <p class="success-text">Your feedback helps us build a better product.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grievance Page -->
+        <section id="grievance" class="page-section">
+            <div class="page-container">
+                <div class="page-card">
+                    <h2 class="page-title">Submit a Grievance</h2>
+                    <p class="page-description">
+                        We take all complaints seriously. Let us know what went wrong.
+                    </p>
+
+                    <form id="grievanceForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>
+                                Your Name
+                            </label>
+                            <input type="text" class="form-input" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input type="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-tag"></i>
+                                Issue Type
+                            </label>
+                            <select class="form-input" required>
+                                <option value="">Select issue type</option>
+                                <option value="technical">Technical Issue</option>
+                                <option value="accuracy">Inaccurate Results</option>
+                                <option value="service">Service Quality</option>
+                                <option value="billing">Billing Problem</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Describe Your Issue
+                            </label>
+                            <textarea class="form-input" placeholder="Please provide detailed information about your complaint" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            Submit Grievance
+                        </button>
+                    </form>
+
+                    <div class="success-message" id="grievanceSuccess">
+                        <div class="success-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3 class="success-title">Grievance Submitted</h3>
+                        <p class="success-text">We'll investigate and respond within 48 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile sidebar
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        // Validation Logic
+        document.getElementById('validationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const idea = document.getElementById('ideaDescription').value;
+            const audience = document.getElementById('targetAudience').value;
+            const revenue = document.getElementById('revenueModel').value;
+
+            const btn = document.getElementById('validateBtn');
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            // Simulate analysis delay
+            setTimeout(() => {
+                const result = analyzeIdea(idea, audience, revenue);
+                displayResults(result);
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }, 2500);
+        });
+
+        function analyzeIdea(idea, audience, revenue) {
+            let score = 5;
+            const feedback = [];
+            const suggestions = [];
+
+            // Analyze idea description
+            const ideaWords = idea.split(' ').length;
+            if (ideaWords < 10) {
+                score -= 1;
+                feedback.push({
+                    type: 'negative',
+                    text: 'Idea description is too brief. More detail helps identify the problem and solution clearly.'
+                });
+                suggestions.push('Expand your idea description to include the specific problem and your unique solution');
+            } else if (ideaWords >= 30) {
+                score += 1;
+                feedback.push({
+                    type: 'positive',
+                    text: 'Good level of detail in your idea description. Clear problem-solution fit is evident.'
+                });
+            } else {
+                feedback.push({
+                    type: 'neutral',
+                    text: 'Idea description has adequate detail. Consider adding more specifics about your unique approach.'
+                });
+            }
+
+            // Check for problem keywords
+            const problemKeywords = ['problem', 'solve', 'help', 'improve', 'fix', 'need', 'struggle', 'pain', 'challenge'];
+            const hasProblem = problemKeywords.some(keyword => idea.toLowerCase().includes(keyword));
+            if (hasProblem) {
+                score += 1;
+                feedback.push({
+                    type: 'positive',
+                    text: 'Your idea clearly addresses a problem or need. This is fundamental for product-market fit.'
+                });
+            } else {
+                feedback.push({
+                    type: 'negative',
+                    text: 'Consider clarifying what specific problem your idea solves.'
+                });
+                suggestions.push('Clearly articulate the pain point your product addresses');
+            }
+
+            // Analyze target audience
+            const audienceWords = audience.split(' ').length;
+            const vagueAudience = ['everyone', 'anybody', 'all people', 'anyone', 'general public'];
+            const isVague = vagueAudience.some(term => audience.toLowerCase().includes(term));
+
+            if (isVague) {
+                score -= 2;
+                feedback.push({
+                    type: 'negative',
+                    text: 'Target audience is too broad. "Everyone" is not a viable target market.'
+                });
+                suggestions.push('Define a specific niche audience (e.g., "college students aged 18-24 studying STEM")');
+            } else if (audienceWords < 3) {
+                score -= 1;
+                feedback.push({
+                    type: 'neutral',
+                    text: 'Target audience could be more specific. Include demographics, behaviors, or interests.'
+                });
+                suggestions.push('Add demographic details like age range, profession, or specific interests');
+            } else {
+                score += 1;
+                feedback.push({
+                    type: 'positive',
+                    text: 'Well-defined target audience. Specific targeting enables focused marketing and product development.'
+                });
+            }
+
+            // Analyze revenue model
+            const revenueKeywords = ['subscription', 'freemium', 'ads', 'advertising', 'premium', 'saas', 'marketplace', 'commission', 'license', 'one-time', 'recurring'];
+            const hasRevenueModel = revenueKeywords.some(keyword => revenue.toLowerCase().includes(keyword));
+
+            if (hasRevenueModel) {
+                score += 1;
+                feedback.push({
+                    type: 'positive',
+                    text: 'Clear revenue model identified. This shows understanding of monetization pathways.'
+                });
+            } else if (revenue.length < 10) {
+                score -= 1;
+                feedback.push({
+                    type: 'negative',
+                    text: 'Revenue model is unclear or underdeveloped.'
+                });
+                suggestions.push('Research common revenue models in your industry (subscription, freemium, marketplace, etc.)');
+            } else {
+                feedback.push({
+                    type: 'neutral',
+                    text: 'Revenue model mentioned but could be more specific about pricing strategy.'
+                });
+                suggestions.push('Consider defining pricing tiers or specific monetization mechanics');
+            }
+
+            // Market size estimation
+            const specificAudiences = ['students', 'developers', 'parents', 'seniors', 'entrepreneurs', 'businesses', 'freelancers', 'professionals', 'gamers', 'athletes'];
+            const hasSpecificMarket = specificAudiences.some(term => audience.toLowerCase().includes(term) || idea.toLowerCase().includes(term));
+
+            if (hasSpecificMarket) {
+                score += 1;
+                feedback.push({
+                    type: 'positive',
+                    text: 'Target market has identifiable size. This is crucial for investor conversations and growth planning.'
+                });
+            } else {
+                suggestions.push('Research and estimate your total addressable market (TAM)');
+            }
+
+            // Minimum requirements check
+            const techKeywords = ['app', 'platform', 'website', 'software', 'tool', 'service', 'marketplace', 'ai', 'mobile', 'web'];
+            const hasTechFocus = techKeywords.some(keyword => idea.toLowerCase().includes(keyword));
+
+            if (hasTechFocus) {
+                feedback.push({
+                    type: 'neutral',
+                    text: 'Technology-based solution identified. Consider MVP scope and development requirements.'
+                });
+                suggestions.push('Define your minimum viable product (MVP) features');
+            }
+
+            // Feasibility check
+            const complexKeywords = ['ai', 'blockchain', 'machine learning', 'autonomous', 'revolutionary'];
+            const isComplex = complexKeywords.some(keyword => idea.toLowerCase().includes(keyword));
+
+            if (isComplex) {
+                feedback.push({
+                    type: 'neutral',
+                    text: 'Complex technology mentioned. Ensure you have the technical expertise or budget for development.'
+                });
+                suggestions.push('Assess if simpler solutions could achieve similar results initially');
+            }
+
+            // Ensure score is within bounds
+            score = Math.max(1, Math.min(10, score));
+
+            // Add general suggestions based on score
+            if (score < 5) {
+                suggestions.push('Consider validating your idea by talking to 10+ potential customers');
+                suggestions.push('Research existing solutions and identify your unique differentiator');
+            } else if (score < 7) {
+                suggestions.push('Create a landing page to test market interest before building');
+            } else {
+                suggestions.push('Consider creating a detailed business plan and financial projections');
+            }
+
+            return { score, feedback, suggestions };
+        }
+
+        function displayResults(result) {
+            document.getElementById('resultsPlaceholder').style.display = 'none';
+            document.getElementById('resultsContent').classList.add('active');
+
+            // Update score
+            const scoreValue = document.getElementById('scoreValue');
+            const scoreFill = document.getElementById('scoreFill');
+            const scoreStatus = document.getElementById('scoreStatus');
+
+            scoreValue.textContent = result.score;
+
+            // Score color and status
+            let color, statusText, statusIcon;
+            if (result.score >= 7) {
+                color = '#22c55e';
+                statusText = 'Strong Potential';
+                statusIcon = 'fa-check-circle';
+            } else if (result.score >= 5) {
+                color = '#f59e0b';
+                statusText = 'Needs Improvement';
+                statusIcon = 'fa-exclamation-circle';
+            } else {
+                color = '#ef4444';
+                statusText = 'High Risk';
+                statusIcon = 'fa-times-circle';
+            }
+
+            scoreValue.style.color = color;
+            scoreFill.style.width = `${result.score * 10}%`;
+            scoreFill.style.background = `linear-gradient(90deg, ${color}, ${color}aa)`;
+            scoreStatus.innerHTML = `<i class="fas ${statusIcon}"></i> ${statusText}`;
+            scoreStatus.style.background = `${color}20`;
+            scoreStatus.style.color = color;
+
+            // Update feedback
+            const feedbackList = document.getElementById('feedbackList');
+            feedbackList.innerHTML = result.feedback.map(item => `
+                <div class="feedback-item ${item.type}">
+                    <div class="feedback-icon">
+                        <i class="fas fa-${item.type === 'positive' ? 'check' : item.type === 'negative' ? 'times' : 'minus'}"></i>
+                    </div>
+                    <p class="feedback-text">${item.text}</p>
+                </div>
+            `).join('');
+
+            // Update suggestions
+            const suggestionsList = document.getElementById('suggestionsList');
+            suggestionsList.innerHTML = result.suggestions.map(item => `
+                <li>${item}</li>
+            `).join('');
+        }
+
+        // Form submissions
+        ['contact', 'feedback', 'grievance'].forEach(formType => {
+            document.getElementById(`${formType}Form`).addEventListener('submit', function(e) {
+                e.preventDefault();
+                this.style.display = 'none';
+                document.getElementById(`${formType}Success`).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
